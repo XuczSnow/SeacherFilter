@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      background: #1e2430;
+      color: #e8edf3;
+    }
+    .tabs { display: flex; border-bottom: 1px solid #3a4456; }
+    .tabs button {
+      flex: 1; background: #1e2430; color: #9aa7b5; border: 0;
+      border-bottom: 2px solid transparent; padding: 9px 4px; font-size: 13px;
+      cursor: pointer;
+    }
+    .tabs button.on { color: #4da3ff; border-bottom-color: #4da3ff; font-weight: 600; }
+    .pad { padding: 12px; }
+    h1 { font-size: 15px; margin: 0 0 4px; color: #4da3ff; }
+    h2 { font-size: 13px; margin: 12px 0 6px; color: #cfd7e0; }
+    p.sub { margin: 0 0 10px; color: #9aa7b5; font-size: 12px; }
+    .row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+    select, input, button, textarea {
+      background: #2b3342; color: #e8edf3; border: 1px solid #3a4456;
+      border-radius: 4px; padding: 5px 8px; font-size: 12px;
+    }
+    input { flex: 1; }
+    button { cursor: pointer; }
+    button.primary { background: #4da3ff; color: #08111f; border-color: #4da3ff; font-weight: 600; }
+    .list { list-style: none; margin: 0; padding: 0; }
+    .list li {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 8px; background: #242c3a; border-radius: 4px; margin-bottom: 4px;
+    }
+    .list li .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .list li button { background: #2b3342; border: 1px solid #3a4456; color: #ff7b72;
+      padding: 2px 8px; border-radius: 3px; font-size: 11px; }
+    .hint { color: #9aa7b5; font-size: 11px; margin-top: 8px; }
+    textarea {
+      width: 100%; min-height: 180px; resize: vertical; font-family: Consolas, monospace;
+      font-size: 12px; line-height: 1.4; margin: 6px 0;
+    }
+    .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .msg { font-size: 11px; margin-top: 6px; min-height: 14px; }
+    .msg.ok { color: #4ec9b0; }
+    .msg.err { color: #ff7b72; }
+    .catpreview { font-size: 11px; color: #9aa7b5; margin: 4px 0 8px; max-height: 80px;
+      overflow: auto; background: #242c3a; border-radius: 4px; padding: 6px 8px; }
+    .catpreview b { color: #4da3ff; font-weight: 600; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <button id="tabPreset" class="on">预设</button>
+    <button id="tabCat">网站分类</button>
+  </div>
+
+  <!-- 预设 -->
+  <div class="pad" id="panelPreset">
+    <h1>SeacherFilter</h1>
+    <p class="sub">管理你在搜索页筛选条里保存的筛选预设。</p>
+    <div class="row">
+      <input id="newName" placeholder="新预设名称">
+      <button id="newDefault" class="primary">设为默认</button>
+    </div>
+    <div class="row">
+      <select id="sel"></select>
+      <button id="del">删除</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="hint">预设保存在浏览器本地，搜索页筛选条可直接加载/保存。</div>
+  </div>
+
+  <!-- 网站分类管理 -->
+  <div class="pad hidden" id="panelCat">
+    <h1>网站分类管理</h1>
+    <p class="sub">编辑「网站分类」下拉用的分类→域名表。保存后，已打开页面的筛选条会即时刷新。</p>
+    <h2>当前分类</h2>
+    <div class="catpreview" id="catPreview"></div>
+    <h2>编辑（JSON）</h2>
+    <textarea id="catJson" spellcheck="false"></textarea>
+    <div class="btns">
+      <button id="catSave" class="primary">保存</button>
+      <button id="catLoadDefault">填入默认</button>
+      <button id="catReset">恢复默认</button>
+    </div>
+    <div class="msg" id="catMsg"></div>
+    <div class="hint">格式：{"分类名": ["域名1","域名2"], ...}。域名可写成纯域名或带协议/路径，会自动清洗去重。保存前可用默认表对比。</div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

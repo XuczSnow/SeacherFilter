@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "SeacherFilter - 搜索结果筛选器",
+  "description": "在百度搜索结果页（桌面与移动版）顶部注入筛选条：按网站类型/域名、关键词、正则、过滤推广等筛选并隐藏不匹配的结果。",
+  "version": "2.0.0",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SeacherFilter 设置",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.baidu.com/*", "https://m.baidu.com/*", "https://m.baidu.cn/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.baidu.com/*", "https://m.baidu.com/*", "https://m.baidu.cn/*"],
+      "js": ["core.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "match_about_blank": false
+    }
+  ]
+}
